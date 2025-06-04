@@ -10,7 +10,8 @@ RAISERROR('
 █ !!! PROD INSTANCE - BACKUP STARTED                                                                                   █
 █▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄█
 ', 0,0) WITH NOWAIT;
-EXEC msdb..sp_start_job @job_name = '<Your-Project>-Prod: BACKUP DB';
+-- REPLACE <Your-Project> with your backuo database job, e.g. 'AdventureWorks2022'
+--EXEC msdb..sp_start_job @job_name = '<Your-Project>-Prod: BACKUP DB';
 END;
 GO
 

@@ -9,11 +9,11 @@ GO
 
 RAISERROR('
 ╔══════════════════════════════════════════════════════╗
-║ [Security] Script Objects							   ║ <== $(PROJECT_ADVWORK_DATA_ROOT)\Security\ADV-WORK.MIGRATE_Purchasing.sql
+║ [Purchasing] Script Objects							   ║ <== $(PROJECT_ADVWORK_DATA_ROOT)\Security\ADV-WORK.MIGRATE_Purchasing.sql
 ', 0,0) WITH NOWAIT;
 :R $(PROJECT_ADVWORK_DATA_ROOT)"\@MigrationScripts\ADV-WORK.MIGRATE_Purchasing.sql"
 RAISERROR('
-║ [Security] Script Objects                            ║
+║ [Purchasing] Script Objects                            ║
 ╚══════════════════════════════════════════════════════╝
 ', 0,0) WITH NOWAIT;
 GO
