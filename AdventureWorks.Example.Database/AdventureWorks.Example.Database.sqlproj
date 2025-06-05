@@ -217,7 +217,7 @@
     <Build Include="Security\Purchasing.sql" />
     <Build Include="Security\Sales.sql" />
     <Build Include="Person\XMLSchemaCollections\AdditionalContactInfoSchemaCollection.sql" />
-    <Build Include="HumanResources\XMLSchemaCollections\HRResumeSchemaCollection.sql" />
+    <Build Include="HumanResources\XMLSchemaCollections\HRResumeSchemaCollection.XML.sql" />
     <Build Include="Person\XMLSchemaCollections\IndividualSurveySchemaCollection.sql" />
     <Build Include="Production\XMLSchemaCollections\ManuInstructionsSchemaCollection.sql" />
     <Build Include="Production\XMLSchemaCollections\ProductDescriptionSchemaCollection.sql" />
