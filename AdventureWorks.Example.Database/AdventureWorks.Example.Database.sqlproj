@@ -223,16 +223,30 @@
     <Build Include="Production\XMLSchemaCollections\ProductDescriptionSchemaCollection.sql" />
     <Build Include="Sales\XMLSchemaCollections\StoreSurveySchemaCollection.sql" />
     <Build Include="ExtendedProperties.sql" />
-    <Build Include="@MigrationScripts\ADV-WORK.MIGRATE_000_Account.sql" />
-    <Build Include="@MigrationScripts\ADV-WORK.MIGRATE_999_END_SCRIPT_OBJECTS.sql" />
-    <Build Include="%40MigrationScripts\Migrate.sql" />
-    <Build Include="@MigrationScripts\ADV-WORK.MIGRATE_Purchasing.sql" />
-    <Build Include="@InitialData\Purchasing_ShipMethod.sql" />
+    <None Include="@MigrationScripts\ADV-WORK.MIGRATE_000_Account.sql" />
+    <None Include="@MigrationScripts\ADV-WORK.MIGRATE_999_END_SCRIPT_OBJECTS.sql" />
+    <None Include="%40MigrationScripts\Migrate.sql" />
+    <None Include="@MigrationScripts\ADV-WORK.MIGRATE_Purchasing.sql" />
+    <None Include="@InitialData\Purchasing_ShipMethod.sql" />
+    <Build Include="dbo\Stored Procedures\Rebuild_Script_Objects.sql" />
+    <Build Include="dbo\Stored Procedures\Correct_Default_Constraint_Names.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="SchemaCompare__LOCAL-to-PROJECT.scmp" />
     <None Include="Remove_Double_NewLines.ps1" />
     <None Include="%40MigrationScripts\Migrate-Template.sql" />
+  </ItemGroup>
+  <ItemGroup>
+    <ArtifactReference Include="$(DacPacRootPath)\Extensions\Microsoft\SQLDB\Extensions\SqlServer\160\SqlSchemas\master.dacpac">
+      <HintPath>$(DacPacRootPath)\Extensions\Microsoft\SQLDB\Extensions\SqlServer\160\SqlSchemas\master.dacpac</HintPath>
+      <SuppressMissingDependenciesErrors>False</SuppressMissingDependenciesErrors>
+      <DatabaseVariableLiteralValue>master</DatabaseVariableLiteralValue>
+    </ArtifactReference>
+    <ArtifactReference Include="$(DacPacRootPath)\Extensions\Microsoft\SQLDB\Extensions\SqlServer\160\SqlSchemas\msdb.dacpac">
+      <HintPath>$(DacPacRootPath)\Extensions\Microsoft\SQLDB\Extensions\SqlServer\160\SqlSchemas\msdb.dacpac</HintPath>
+      <SuppressMissingDependenciesErrors>False</SuppressMissingDependenciesErrors>
+      <DatabaseVariableLiteralValue>msdb</DatabaseVariableLiteralValue>
+    </ArtifactReference>
   </ItemGroup>
   <PropertyGroup>
     <PreBuildEvent>powershell -file $(ProjectDir)Remove_Double_NewLines.ps1

@@ -9,11 +9,11 @@ GO
 
 RAISERROR('
 ╔══════════════════════════════════════════════════════╗
-║ [Purchasing] Script Objects							   ║ <== $(PROJECT_ADVWORK_DATA_ROOT)\Security\ADV-WORK.MIGRATE_Purchasing.sql
+║ [Purchasing] Script Objects                          ║ <== $(PROJECT_ADVWORK_DATA_ROOT)\Security\ADV-WORK.MIGRATE_Purchasing.sql
 ', 0,0) WITH NOWAIT;
 :R $(PROJECT_ADVWORK_DATA_ROOT)"\@MigrationScripts\ADV-WORK.MIGRATE_Purchasing.sql"
 RAISERROR('
-║ [Purchasing] Script Objects                            ║
+║ [Purchasing] Script Objects                          ║
 ╚══════════════════════════════════════════════════════╝
 ', 0,0) WITH NOWAIT;
 GO
@@ -23,11 +23,11 @@ GO
 RAISERROR('==> EXEC Rebuild_Script_Objects
 
 ', 0,0) WITH NOWAIT;
-EXEC dbo.Rebuild_Script_Objects @Prefix = N'	--> ';
+EXEC dbo.Rebuild_Script_Objects @Prefix = N'   --> ';
 
 GO
 RAISERROR('==> Correct DEFAULT constraint names', 0,0) WITH NOWAIT;
-EXEC dbo.Correct_Default_Constraint_Names @Prefix = N'	--> ';
+EXEC dbo.Correct_Default_Constraint_Names @Prefix = N'   --> ';
 
 GO
 RAISERROR('
