@@ -181,7 +181,7 @@
     <Build Include="Sales\Views\vStoreWithAddresses.VIEW.sql" />
     <Build Include="Purchasing\Views\Purchasing.VendorWithContacts.VIEW.sql" />
     <Build Include="Purchasing\Views\Purchasing.VendorWithAddresses.VIEW.sql" />
-    <Build Include="Storage\AW2016FullTextCatalog.sql" />
+    <Build Include="Storage\AW2016FullTextCatalog.CATALOG.sql" />
     <Build Include="FullTextIndexes.sql" />
     <Build Include="dbo\Functions\ufnGetAccountingStartDate.FUNCTION.sql" />
     <Build Include="dbo\Functions\ufnGetAccountingEndDate.FUNCTION.sql" />
@@ -211,11 +211,11 @@
     <Build Include="dbo\User Defined Types\Name.UDT.sql" />
     <Build Include="dbo\User Defined Types\OrderNumber.UDT.sql" />
     <Build Include="dbo\User Defined Types\Phone.UDT.sql" />
-    <Build Include="Security\HumanResources.sql" />
-    <Build Include="Security\Person.sql" />
-    <Build Include="Security\Production.sql" />
-    <Build Include="Security\Purchasing.sql" />
-    <Build Include="Security\Sales.sql" />
+    <Build Include="Security\HumanResources.SCHEMA.sql" />
+    <Build Include="Security\Person.SCHEMA.sql" />
+    <Build Include="Security\Production.SCHEMA.sql" />
+    <Build Include="Security\Purchasing.SCHEMA.sql" />
+    <Build Include="Security\Sales.SCHEMA.sql" />
     <Build Include="Person\XMLSchemaCollections\AdditionalContactInfoSchemaCollection.XML.sql" />
     <Build Include="HumanResources\XMLSchemaCollections\HRResumeSchemaCollection.XML.sql" />
     <Build Include="Person\XMLSchemaCollections\IndividualSurveySchemaCollection.XML.sql" />
