@@ -194,16 +194,16 @@
     <Build Include="dbo\Functions\ufnGetSalesOrderStatusText.FUNCTION.sql" />
     <Build Include="dbo\Functions\ufnLeadingZeros.FUNCTION.sql" />
     <Build Include="dbo\Functions\ufnGetContactInformation.FUNCTION.sql" />
-    <Build Include="dbo\Stored Procedures\uspGetBillOfMaterials.sql" />
-    <Build Include="dbo\Stored Procedures\uspGetEmployeeManagers.sql" />
-    <Build Include="dbo\Stored Procedures\uspGetManagerEmployees.sql" />
-    <Build Include="dbo\Stored Procedures\uspGetWhereUsedProductID.sql" />
+    <Build Include="dbo\Stored Procedures\uspGetBillOfMaterials.SP.sql" />
+    <Build Include="dbo\Stored Procedures\uspGetEmployeeManagers.SP.sql" />
+    <Build Include="dbo\Stored Procedures\uspGetManagerEmployees.SP.sql" />
+    <Build Include="dbo\Stored Procedures\uspGetWhereUsedProductID.SP.sql" />
     <Build Include="HumanResources\Stored Procedures\uspUpdateEmployeeHireInfo.sql" />
     <Build Include="HumanResources\Stored Procedures\uspUpdateEmployeeLogin.sql" />
-    <Build Include="dbo\Stored Procedures\uspPrintError.sql" />
+    <Build Include="dbo\Stored Procedures\uspPrintError.SP.sql" />
     <Build Include="HumanResources\Stored Procedures\uspUpdateEmployeePersonalInfo.sql" />
-    <Build Include="dbo\Stored Procedures\uspLogError.sql" />
-    <Build Include="dbo\Stored Procedures\uspSearchCandidateResumes.sql" />
+    <Build Include="dbo\Stored Procedures\uspLogError.SP.sql" />
+    <Build Include="dbo\Stored Procedures\uspSearchCandidateResumes.SP.sql" />
     <Build Include="Database Triggers\ddlDatabaseTriggerLog.sql" />
     <Build Include="dbo\User Defined Types\AccountNumber.sql" />
     <Build Include="dbo\User Defined Types\Flag.sql" />
@@ -228,8 +228,8 @@
     <None Include="%40MigrationScripts\Migrate.sql" />
     <None Include="@MigrationScripts\ADV-WORK.MIGRATE_Purchasing.sql" />
     <None Include="@InitialData\Purchasing_ShipMethod.sql" />
-    <Build Include="dbo\Stored Procedures\Rebuild_Script_Objects.sql" />
-    <Build Include="dbo\Stored Procedures\Correct_Default_Constraint_Names.sql" />
+    <Build Include="dbo\Stored Procedures\Rebuild_Script_Objects.SP.sql" />
+    <Build Include="dbo\Stored Procedures\Correct_Default_Constraint_Names.SP.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="SchemaCompare__LOCAL-to-PROJECT.scmp" />
