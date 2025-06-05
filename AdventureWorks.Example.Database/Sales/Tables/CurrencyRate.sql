@@ -5,11 +5,13 @@
     [ToCurrencyCode]   NCHAR (3) NOT NULL,
     [AverageRate]      MONEY     NOT NULL,
     [EndOfDayRate]     MONEY     NOT NULL,
-    [ModifiedDate]     DATETIME  CONSTRAINT [DF_CurrencyRate_ModifiedDate] DEFAULT (getdate()) NOT NULL,
+    [ModifiedDate]     DATETIME  CONSTRAINT [Sales.CurrencyRate.DF.ModifiedDate] DEFAULT (getdate()) NOT NULL,
     CONSTRAINT [PK_CurrencyRate_CurrencyRateID] PRIMARY KEY CLUSTERED ([CurrencyRateID] ASC),
     CONSTRAINT [FK_CurrencyRate_Currency_FromCurrencyCode] FOREIGN KEY ([FromCurrencyCode]) REFERENCES [Sales].[Currency] ([CurrencyCode]),
     CONSTRAINT [FK_CurrencyRate_Currency_ToCurrencyCode] FOREIGN KEY ([ToCurrencyCode]) REFERENCES [Sales].[Currency] ([CurrencyCode])
 );
+
+
 
 
 GO
@@ -54,7 +56,7 @@ EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'Date and ti
 
 
 GO
-EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'Default constraint value of GETDATE()', @level0type = N'SCHEMA', @level0name = N'Sales', @level1type = N'TABLE', @level1name = N'CurrencyRate', @level2type = N'CONSTRAINT', @level2name = N'DF_CurrencyRate_ModifiedDate';
+
 
 
 GO

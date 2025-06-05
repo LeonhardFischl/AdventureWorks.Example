@@ -3,14 +3,16 @@
     [AccountNumber]           [dbo].[AccountNumber] NOT NULL,
     [Name]                    [dbo].[Name]          NOT NULL,
     [CreditRating]            TINYINT               NOT NULL,
-    [PreferredVendorStatus]   [dbo].[Flag]          CONSTRAINT [DF_Vendor_PreferredVendorStatus] DEFAULT ((1)) NOT NULL,
-    [ActiveFlag]              [dbo].[Flag]          CONSTRAINT [DF_Vendor_ActiveFlag] DEFAULT ((1)) NOT NULL,
+    [PreferredVendorStatus]   [dbo].[Flag]          CONSTRAINT [Purchasing.Vendor.DF.PreferredVendorStatus] DEFAULT ((1)) NOT NULL,
+    [ActiveFlag]              [dbo].[Flag]          CONSTRAINT [Purchasing.Vendor.DF.ActiveFlag] DEFAULT ((1)) NOT NULL,
     [PurchasingWebServiceURL] NVARCHAR (1024)       NULL,
-    [ModifiedDate]            DATETIME              CONSTRAINT [DF_Vendor_ModifiedDate] DEFAULT (getdate()) NOT NULL,
+    [ModifiedDate]            DATETIME              CONSTRAINT [Purchasing.Vendor.DF.ModifiedDate] DEFAULT (getdate()) NOT NULL,
     CONSTRAINT [PK_Vendor_BusinessEntityID] PRIMARY KEY CLUSTERED ([BusinessEntityID] ASC),
     CONSTRAINT [CK_Vendor_CreditRating] CHECK ([CreditRating]>=(1) AND [CreditRating]<=(5)),
     CONSTRAINT [FK_Vendor_BusinessEntity_BusinessEntityID] FOREIGN KEY ([BusinessEntityID]) REFERENCES [Person].[BusinessEntity] ([BusinessEntityID])
 );
+
+
 
 
 GO
@@ -72,15 +74,15 @@ EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'Check const
 
 
 GO
-EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'Default constraint value of 1 (TRUE)', @level0type = N'SCHEMA', @level0name = N'Purchasing', @level1type = N'TABLE', @level1name = N'Vendor', @level2type = N'CONSTRAINT', @level2name = N'DF_Vendor_ActiveFlag';
 
-
-GO
-EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'Default constraint value of GETDATE()', @level0type = N'SCHEMA', @level0name = N'Purchasing', @level1type = N'TABLE', @level1name = N'Vendor', @level2type = N'CONSTRAINT', @level2name = N'DF_Vendor_ModifiedDate';
 
 
 GO
-EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'Default constraint value of 1 (TRUE)', @level0type = N'SCHEMA', @level0name = N'Purchasing', @level1type = N'TABLE', @level1name = N'Vendor', @level2type = N'CONSTRAINT', @level2name = N'DF_Vendor_PreferredVendorStatus';
+
+
+
+GO
+
 
 
 GO

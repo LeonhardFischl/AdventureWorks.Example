@@ -1,9 +1,11 @@
 ﻿CREATE TABLE [Person].[ContactType] (
     [ContactTypeID] INT          IDENTITY (1, 1) NOT NULL,
     [Name]          [dbo].[Name] NOT NULL,
-    [ModifiedDate]  DATETIME     CONSTRAINT [DF_ContactType_ModifiedDate] DEFAULT (getdate()) NOT NULL,
+    [ModifiedDate]  DATETIME     CONSTRAINT [Person.ContactType.DF.ModifiedDate] DEFAULT (getdate()) NOT NULL,
     CONSTRAINT [PK_ContactType_ContactTypeID] PRIMARY KEY CLUSTERED ([ContactTypeID] ASC)
 );
+
+
 
 
 GO
@@ -32,7 +34,7 @@ EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'Date and ti
 
 
 GO
-EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'Default constraint value of GETDATE()', @level0type = N'SCHEMA', @level0name = N'Person', @level1type = N'TABLE', @level1name = N'ContactType', @level2type = N'CONSTRAINT', @level2name = N'DF_ContactType_ModifiedDate';
+
 
 
 GO

@@ -1,9 +1,11 @@
 ﻿CREATE TABLE [Sales].[Currency] (
     [CurrencyCode] NCHAR (3)    NOT NULL,
     [Name]         [dbo].[Name] NOT NULL,
-    [ModifiedDate] DATETIME     CONSTRAINT [DF_Currency_ModifiedDate] DEFAULT (getdate()) NOT NULL,
+    [ModifiedDate] DATETIME     CONSTRAINT [Sales.Currency.DF.ModifiedDate] DEFAULT (getdate()) NOT NULL,
     CONSTRAINT [PK_Currency_CurrencyCode] PRIMARY KEY CLUSTERED ([CurrencyCode] ASC)
 );
+
+
 
 
 GO
@@ -32,7 +34,7 @@ EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'Date and ti
 
 
 GO
-EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'Default constraint value of GETDATE()', @level0type = N'SCHEMA', @level0name = N'Sales', @level1type = N'TABLE', @level1name = N'Currency', @level2type = N'CONSTRAINT', @level2name = N'DF_Currency_ModifiedDate';
+
 
 
 GO

@@ -4,13 +4,15 @@
     [ThumbnailPhotoFileName] NVARCHAR (50)   NULL,
     [LargePhoto]             VARBINARY (MAX) NULL,
     [LargePhotoFileName]     NVARCHAR (50)   NULL,
-    [ModifiedDate]           DATETIME        CONSTRAINT [DF_ProductPhoto_ModifiedDate] DEFAULT (getdate()) NOT NULL,
+    [ModifiedDate]           DATETIME        CONSTRAINT [Production.ProductPhoto.DF.ModifiedDate] DEFAULT (getdate()) NOT NULL,
     CONSTRAINT [PK_ProductPhoto_ProductPhotoID] PRIMARY KEY CLUSTERED ([ProductPhotoID] ASC)
 );
 
 
+
+
 GO
-EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'Default constraint value of GETDATE()', @level0type = N'SCHEMA', @level0name = N'Production', @level1type = N'TABLE', @level1name = N'ProductPhoto', @level2type = N'CONSTRAINT', @level2name = N'DF_ProductPhoto_ModifiedDate';
+
 
 
 GO

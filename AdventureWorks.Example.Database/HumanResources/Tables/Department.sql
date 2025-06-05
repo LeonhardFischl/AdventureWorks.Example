@@ -2,9 +2,11 @@
     [DepartmentID] SMALLINT     IDENTITY (1, 1) NOT NULL,
     [Name]         [dbo].[Name] NOT NULL,
     [GroupName]    [dbo].[Name] NOT NULL,
-    [ModifiedDate] DATETIME     CONSTRAINT [DF_Department_ModifiedDate] DEFAULT (getdate()) NOT NULL,
+    [ModifiedDate] DATETIME     CONSTRAINT [HumanResources.Department.DF.ModifiedDate] DEFAULT (getdate()) NOT NULL,
     CONSTRAINT [PK_Department_DepartmentID] PRIMARY KEY CLUSTERED ([DepartmentID] ASC)
 );
+
+
 
 
 GO
@@ -37,7 +39,7 @@ EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'Date and ti
 
 
 GO
-EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'Default constraint value of GETDATE()', @level0type = N'SCHEMA', @level0name = N'HumanResources', @level1type = N'TABLE', @level1name = N'Department', @level2type = N'CONSTRAINT', @level2name = N'DF_Department_ModifiedDate';
+
 
 
 GO

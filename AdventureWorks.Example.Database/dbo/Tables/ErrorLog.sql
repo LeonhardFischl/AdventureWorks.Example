@@ -1,6 +1,6 @@
 ﻿CREATE TABLE [dbo].[ErrorLog] (
     [ErrorLogID]     INT             IDENTITY (1, 1) NOT NULL,
-    [ErrorTime]      DATETIME        CONSTRAINT [DF_ErrorLog_ErrorTime] DEFAULT (getdate()) NOT NULL,
+    [ErrorTime]      DATETIME        CONSTRAINT [dbo.ErrorLog.DF.ErrorTime] DEFAULT (getdate()) NOT NULL,
     [UserName]       [sysname]       NOT NULL,
     [ErrorNumber]    INT             NOT NULL,
     [ErrorSeverity]  INT             NULL,
@@ -12,8 +12,10 @@
 );
 
 
+
+
 GO
-EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'Default constraint value of GETDATE()', @level0type = N'SCHEMA', @level0name = N'dbo', @level1type = N'TABLE', @level1name = N'ErrorLog', @level2type = N'CONSTRAINT', @level2name = N'DF_ErrorLog_ErrorTime';
+
 
 
 GO

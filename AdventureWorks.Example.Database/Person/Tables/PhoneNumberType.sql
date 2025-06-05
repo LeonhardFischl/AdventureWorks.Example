@@ -1,13 +1,15 @@
 ﻿CREATE TABLE [Person].[PhoneNumberType] (
     [PhoneNumberTypeID] INT          IDENTITY (1, 1) NOT NULL,
     [Name]              [dbo].[Name] NOT NULL,
-    [ModifiedDate]      DATETIME     CONSTRAINT [DF_PhoneNumberType_ModifiedDate] DEFAULT (getdate()) NOT NULL,
+    [ModifiedDate]      DATETIME     CONSTRAINT [Person.PhoneNumberType.DF.ModifiedDate] DEFAULT (getdate()) NOT NULL,
     CONSTRAINT [PK_PhoneNumberType_PhoneNumberTypeID] PRIMARY KEY CLUSTERED ([PhoneNumberTypeID] ASC)
 );
 
 
+
+
 GO
-EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'Default constraint value of GETDATE()', @level0type = N'SCHEMA', @level0name = N'Person', @level1type = N'TABLE', @level1name = N'PhoneNumberType', @level2type = N'CONSTRAINT', @level2name = N'DF_PhoneNumberType_ModifiedDate';
+
 
 
 GO

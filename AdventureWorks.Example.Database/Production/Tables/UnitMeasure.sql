@@ -1,9 +1,11 @@
 ﻿CREATE TABLE [Production].[UnitMeasure] (
     [UnitMeasureCode] NCHAR (3)    NOT NULL,
     [Name]            [dbo].[Name] NOT NULL,
-    [ModifiedDate]    DATETIME     CONSTRAINT [DF_UnitMeasure_ModifiedDate] DEFAULT (getdate()) NOT NULL,
+    [ModifiedDate]    DATETIME     CONSTRAINT [Production.UnitMeasure.DF.ModifiedDate] DEFAULT (getdate()) NOT NULL,
     CONSTRAINT [PK_UnitMeasure_UnitMeasureCode] PRIMARY KEY CLUSTERED ([UnitMeasureCode] ASC)
 );
+
+
 
 
 GO
@@ -16,7 +18,7 @@ EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'Unique nonc
 
 
 GO
-EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'Default constraint value of GETDATE()', @level0type = N'SCHEMA', @level0name = N'Production', @level1type = N'TABLE', @level1name = N'UnitMeasure', @level2type = N'CONSTRAINT', @level2name = N'DF_UnitMeasure_ModifiedDate';
+
 
 
 GO

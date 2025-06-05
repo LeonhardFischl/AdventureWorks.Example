@@ -1,9 +1,11 @@
 ﻿CREATE TABLE [Production].[Culture] (
     [CultureID]    NCHAR (6)    NOT NULL,
     [Name]         [dbo].[Name] NOT NULL,
-    [ModifiedDate] DATETIME     CONSTRAINT [DF_Culture_ModifiedDate] DEFAULT (getdate()) NOT NULL,
+    [ModifiedDate] DATETIME     CONSTRAINT [Production.Culture.DF.ModifiedDate] DEFAULT (getdate()) NOT NULL,
     CONSTRAINT [PK_Culture_CultureID] PRIMARY KEY CLUSTERED ([CultureID] ASC)
 );
+
+
 
 
 GO
@@ -32,7 +34,7 @@ EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'Date and ti
 
 
 GO
-EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'Default constraint value of GETDATE()', @level0type = N'SCHEMA', @level0name = N'Production', @level1type = N'TABLE', @level1name = N'Culture', @level2type = N'CONSTRAINT', @level2name = N'DF_Culture_ModifiedDate';
+
 
 
 GO

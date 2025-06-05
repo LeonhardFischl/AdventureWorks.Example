@@ -3,10 +3,12 @@
     [Name]               [dbo].[Name]                                                   NOT NULL,
     [CatalogDescription] XML(CONTENT [Production].[ProductDescriptionSchemaCollection]) NULL,
     [Instructions]       XML(CONTENT [Production].[ManuInstructionsSchemaCollection])   NULL,
-    [rowguid]            UNIQUEIDENTIFIER                                               CONSTRAINT [DF_ProductModel_rowguid] DEFAULT (newid()) ROWGUIDCOL NOT NULL,
-    [ModifiedDate]       DATETIME                                                       CONSTRAINT [DF_ProductModel_ModifiedDate] DEFAULT (getdate()) NOT NULL,
+    [rowguid]            UNIQUEIDENTIFIER                                               CONSTRAINT [Production.ProductModel.DF.rowguid] DEFAULT (newid()) ROWGUIDCOL NOT NULL,
+    [ModifiedDate]       DATETIME                                                       CONSTRAINT [Production.ProductModel.DF.ModifiedDate] DEFAULT (getdate()) NOT NULL,
     CONSTRAINT [PK_ProductModel_ProductModelID] PRIMARY KEY CLUSTERED ([ProductModelID] ASC)
 );
+
+
 
 
 GO
@@ -48,11 +50,11 @@ EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'Primary XML
 
 
 GO
-EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'Default constraint value of GETDATE()', @level0type = N'SCHEMA', @level0name = N'Production', @level1type = N'TABLE', @level1name = N'ProductModel', @level2type = N'CONSTRAINT', @level2name = N'DF_ProductModel_ModifiedDate';
+
 
 
 GO
-EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'Default constraint value of NEWID()', @level0type = N'SCHEMA', @level0name = N'Production', @level1type = N'TABLE', @level1name = N'ProductModel', @level2type = N'CONSTRAINT', @level2name = N'DF_ProductModel_rowguid';
+
 
 
 GO

@@ -1,21 +1,23 @@
 ﻿CREATE TABLE [Sales].[SpecialOffer] (
     [SpecialOfferID] INT              IDENTITY (1, 1) NOT NULL,
     [Description]    NVARCHAR (255)   NOT NULL,
-    [DiscountPct]    SMALLMONEY       CONSTRAINT [DF_SpecialOffer_DiscountPct] DEFAULT ((0.00)) NOT NULL,
+    [DiscountPct]    SMALLMONEY       CONSTRAINT [Sales.SpecialOffer.DF.DiscountPct] DEFAULT ((0.00)) NOT NULL,
     [Type]           NVARCHAR (50)    NOT NULL,
     [Category]       NVARCHAR (50)    NOT NULL,
     [StartDate]      DATETIME         NOT NULL,
     [EndDate]        DATETIME         NOT NULL,
-    [MinQty]         INT              CONSTRAINT [DF_SpecialOffer_MinQty] DEFAULT ((0)) NOT NULL,
+    [MinQty]         INT              CONSTRAINT [Sales.SpecialOffer.DF.MinQty] DEFAULT ((0)) NOT NULL,
     [MaxQty]         INT              NULL,
-    [rowguid]        UNIQUEIDENTIFIER CONSTRAINT [DF_SpecialOffer_rowguid] DEFAULT (newid()) ROWGUIDCOL NOT NULL,
-    [ModifiedDate]   DATETIME         CONSTRAINT [DF_SpecialOffer_ModifiedDate] DEFAULT (getdate()) NOT NULL,
+    [rowguid]        UNIQUEIDENTIFIER CONSTRAINT [Sales.SpecialOffer.DF.rowguid] DEFAULT (newid()) ROWGUIDCOL NOT NULL,
+    [ModifiedDate]   DATETIME         CONSTRAINT [Sales.SpecialOffer.DF.ModifiedDate] DEFAULT (getdate()) NOT NULL,
     CONSTRAINT [PK_SpecialOffer_SpecialOfferID] PRIMARY KEY CLUSTERED ([SpecialOfferID] ASC),
     CONSTRAINT [CK_SpecialOffer_DiscountPct] CHECK ([DiscountPct]>=(0.00)),
     CONSTRAINT [CK_SpecialOffer_EndDate] CHECK ([EndDate]>=[StartDate]),
     CONSTRAINT [CK_SpecialOffer_MaxQty] CHECK ([MaxQty]>=(0)),
     CONSTRAINT [CK_SpecialOffer_MinQty] CHECK ([MinQty]>=(0))
 );
+
+
 
 
 GO
@@ -44,19 +46,19 @@ EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'Check const
 
 
 GO
-EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'Default constraint value of 0.0', @level0type = N'SCHEMA', @level0name = N'Sales', @level1type = N'TABLE', @level1name = N'SpecialOffer', @level2type = N'CONSTRAINT', @level2name = N'DF_SpecialOffer_DiscountPct';
 
-
-GO
-EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'Default constraint value of 0.0', @level0type = N'SCHEMA', @level0name = N'Sales', @level1type = N'TABLE', @level1name = N'SpecialOffer', @level2type = N'CONSTRAINT', @level2name = N'DF_SpecialOffer_MinQty';
 
 
 GO
-EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'Default constraint value of GETDATE()', @level0type = N'SCHEMA', @level0name = N'Sales', @level1type = N'TABLE', @level1name = N'SpecialOffer', @level2type = N'CONSTRAINT', @level2name = N'DF_SpecialOffer_ModifiedDate';
+
 
 
 GO
-EXECUTE sp_addextendedproperty @name = N'MS_Description', @value = N'Default constraint value of NEWID()', @level0type = N'SCHEMA', @level0name = N'Sales', @level1type = N'TABLE', @level1name = N'SpecialOffer', @level2type = N'CONSTRAINT', @level2name = N'DF_SpecialOffer_rowguid';
+
+
+
+GO
+
 
 
 GO
