@@ -105,10 +105,10 @@
     <Build Include="Production\Tables\ProductDescription.sql" />
     <Build Include="Sales\Tables\ShoppingCartItem.sql" />
     <Build Include="Production\Tables\ProductDocument.sql" />
-    <Build Include="dbo\Tables\DatabaseLog.sql" />
+    <Build Include="dbo\Tables\DatabaseLog.TABLE.sql" />
     <Build Include="Production\Tables\ProductInventory.sql" />
     <Build Include="Sales\Tables\SpecialOffer.sql" />
-    <Build Include="dbo\Tables\ErrorLog.sql" />
+    <Build Include="dbo\Tables\ErrorLog.TABLE.sql" />
     <Build Include="Production\Tables\ProductListPriceHistory.sql" />
     <Build Include="Person\Tables\Address.sql" />
     <Build Include="Sales\Tables\SpecialOfferProduct.sql" />
@@ -116,7 +116,7 @@
     <Build Include="Person\Tables\AddressType.sql" />
     <Build Include="Person\Tables\StateProvince.sql" />
     <Build Include="Production\Tables\ProductModelIllustration.sql" />
-    <Build Include="dbo\Tables\AWBuildVersion.sql" />
+    <Build Include="dbo\Tables\AWBuildVersion.TABLE.sql" />
     <Build Include="Production\Tables\ProductModelProductDescriptionCulture.sql" />
     <Build Include="Production\Tables\BillOfMaterials.sql" />
     <Build Include="Sales\Tables\Store.sql" />
