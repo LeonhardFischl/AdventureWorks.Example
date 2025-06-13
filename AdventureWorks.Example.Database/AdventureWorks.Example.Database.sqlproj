@@ -230,6 +230,7 @@
     <None Include="@InitialData\Purchasing_ShipMethod.sql" />
     <Build Include="dbo\Stored Procedures\Rebuild_Script_Objects.SP.sql" />
     <Build Include="dbo\Stored Procedures\Correct_Default_Constraint_Names.SP.sql" />
+    <Build Include="Production\Tables\Config.TABLE.sql" />
   </ItemGroup>
   <ItemGroup>
     <None Include="SchemaCompare__LOCAL-to-PROJECT.scmp" />
