@@ -43,10 +43,6 @@ CREATE TABLE [Production].[Product] (
 );
 
 GO
-
-GO
-
-GO
 CREATE UNIQUE NONCLUSTERED INDEX [Production.Product.AK.rowguid]
     ON [Production].[Product]([rowguid] ASC);
 
